@@ -17,4 +17,4 @@ The living notes (ideas, decisions, next steps) are in the claude.ai Project "Mu
 - `instruments/temari/` is a copy of Temari's `index.html` with a small embed patch: when `window.parent.KEMARI_HOST` exists it uses Kemari's AudioContext and sends its output into Kemari's "Temari" mixer channel, skips its intro and its own MIDI, exposes `window.TEMARI`, and adds the Black Alu look. When Temari changes, re-copy it and re-apply that patch (search for `EMB`).
 
 ## Testing
-`python3 -m http.server` in the repo, open http://localhost:8000 in Chrome, check the console is clean. After pushing to `main`, GitHub Pages serves https://amachadod.github.io/kemari/.
+`python3 -m http.server` in the repo, open http://localhost:8000 in Chrome, check the console is clean. After pushing to `main`, GitHub Pages serves https://amachadod.github.io/Kemari/ (the repo is named "Kemari" with a capital K; the lowercase URL gives a 404).

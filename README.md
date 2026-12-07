@@ -1,9 +1,9 @@
 # Kemari 蹴鞠
 
-The big brother of [Temari]([https://github.com/amachadod/temari](https://amachadod.github.io/Kemari/)). Kemari is a full-screen studio in your browser for making **original ambient music, sound effects and visuals for videos**, and for playing. Everything is synthesised in code (Web Audio): FM, wavetables, filters, your own recordings and properly licensed Freesound sounds. No AI-generated audio.
+The big brother of [Temari](https://github.com/amachadod/temari). Kemari is a full-screen studio in your browser for making **original ambient music, sound effects and visuals for videos**, and for playing. Everything is synthesised in code (Web Audio): FM, wavetables, filters, your own recordings and properly licensed Freesound sounds. No AI-generated audio.
 The big brother of [Temari](). Kemari is a full-screen studio in your browser for making **original ambient music, sound effects and visuals for videos**, and for playing. Everything is synthesised in code (Web Audio): FM, wavetables, filters, your own recordings and properly licensed Freesound sounds. No AI-generated audio.
 
-**Live:** https://amachadod.github.io/kemari/ (once GitHub Pages is switched on) · works best in Chrome or Edge on a computer.
+**Open it:** **https://amachadod.github.io/Kemari/** (capital K: GitHub Pages links are case-sensitive) · works best in Chrome or Edge on a computer.
 
 ## What's inside
 

@@ -15,7 +15,7 @@ import { initStudio, studio } from './tabs/studio.js';
 import { initSound } from './tabs/sound.js';
 import { initLibrary } from './tabs/library.js';
 import { initVideo } from './tabs/video.js';
-import { initField } from './tabs/field.js';
+import { initField, field } from './tabs/field.js';
 import './actions.js';
 
 const ICONS = {
@@ -119,7 +119,7 @@ async function intro() {
 }
 
 // ---------- computer keyboard ----------
-function keyTarget() { if (S.tab === 'sound' && soundTab) return soundTab.keyboard; return studio.keyboard; }
+function keyTarget() { if (S.tab === 'sound' && soundTab) return soundTab.keyboard; if (S.tab === 'field' && field.keyboard) return field.keyboard; return studio.keyboard; }
 const held = new Set();
 addEventListener('keydown', e => {
   if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) return;

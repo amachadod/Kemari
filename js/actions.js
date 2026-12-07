@@ -24,6 +24,9 @@ export const actions = {
   make_visual(cmd) { videoAPI.apply(videoAPI.presets[cmd] || cmd); emit('gotab', 'video'); return { ok: true }; },
   /** connect_cable('g','out','e','in') — see field_modules() for ids */
   connect_cable(a, ap, b, bp) { return { ok: fieldAPI.connect(a, ap, b, bp) }; },
+  /** field_add('echo') adds a device to the Field desk; field_scene('river'|'rain'|'forest'|'night') */
+  field_add(t) { return { ok: fieldAPI.add(t) }; },
+  field_scene(s) { return { scene: fieldAPI.scene(s) }; },
   field_modules() { return { modules: fieldAPI.modules(), cables: fieldAPI.cables() }; },
   /** search_freesound('river') -> list (needs your API key in Library > Freesound) */
   async search_freesound(q) { return lib.search ? lib.search(q) : []; },
