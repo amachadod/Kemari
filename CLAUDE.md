@@ -18,3 +18,6 @@ The living notes (ideas, decisions, next steps) are in the claude.ai Project "Mu
 
 ## Testing
 `python3 -m http.server` in the repo, open http://localhost:8000 in Chrome, check the console is clean. After pushing to `main`, GitHub Pages serves https://amachadod.github.io/Kemari/ (the repo is named "Kemari" with a capital K; the lowercase URL gives a 404).
+
+## Trabajo en paralelo
+Lee `CONTEXTO.md` antes de empezar. Con otro asistente en marcha: rama `claude/...` y pull request (ver su punto 7), y apunta lo hecho en `BITACORA_CLAUDE.md`.
