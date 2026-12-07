@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kemari</title>
+<meta name="description" content="Kemari: an ambient studio for music, sound effects and visuals. Big brother of Temari.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="theme-color" content="#e9e9e6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Doto:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700&text=%E8%B9%B4%E9%9E%A0%E6%89%8B%E6%AF%AC&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/kemari.css">
+</head>
+<body data-look="glyph">
+
+<div id="intro" aria-hidden="true"><canvas id="introCv"></canvas><p class="introHint">tap to play</p></div>
+
+<nav id="rail" class="glass" aria-label="Kemari sections">
+  <button class="rk logo" id="logo" aria-label="Kemari"><span>蹴</span></button>
+  <div id="railTabs"></div>
+  <div class="railSpace"></div>
+  <button class="rk" id="lookBtn" aria-label="Change look"><i class="swatch"></i></button>
+  <div class="railVol" title="Master volume"><div id="masterKnob"></div></div>
+</nav>
+
+<div id="looks" class="glass pop" role="menu" aria-label="Looks"></div>
+
+<header id="cap" class="glass">
+  <canvas id="capLcd" aria-label="Status"></canvas>
+  <span class="midiDot" id="midiDot" title="MIDI"></span>
+</header>
+
+<main id="stage">
+  <section class="view" data-view="temari" aria-label="Temari"><div class="frameSlot" id="slotTemari"></div></section>
+  <section class="view" data-view="keys" aria-label="Temari Keys"><div class="frameSlot wide" id="slotKeys"></div></section>
+  <section class="view" data-view="studio" aria-label="Studio"></section>
+  <section class="view" data-view="tracks" aria-label="Tracks"></section>
+  <section class="view" data-view="sound" aria-label="Sound design"></section>
+  <section class="view" data-view="library" aria-label="Library"></section>
+  <section class="view" data-view="video" aria-label="Video synth"></section>
+  <section class="view" data-view="field" aria-label="Field"></section>
+  <section class="view" data-view="zen" aria-label="Zen"><div class="frameSlot full" id="slotZen"></div></section>
+</main>
+
+<iframe id="temariFrame" title="Temari" allow="microphone; camera; midi; autoplay"></iframe>
+
+<div id="hint" role="status" aria-live="polite"></div>
+<input type="file" id="fileAny" hidden>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
