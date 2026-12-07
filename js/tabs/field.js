@@ -14,7 +14,7 @@ import { listSounds, getBuffer, addSound, kvGet, kvSet } from '../store.js';
 // img: put a 16:9 picture in assets/field/ and set its path here (e.g. 'assets/field/river.jpg'); until then a gradient is used,
 // and anyone can pick their own picture with "Use my picture" (kept on their computer).
 export const SCENES = {
-  river: { n: 'River', img: null, tint: ['#24312b', '#5b6b52', '#a8773a'], sound: 'river' },
+  river: { n: 'River', img: 'assets/field/river.jpg', plate: [.155, .17, .845, .82], tint: ['#24312b', '#5b6b52', '#a8773a'], sound: 'river' },
   rain: { n: 'Rain', img: null, tint: ['#1c2229', '#3b4a57', '#6f7f8c'], sound: 'rain' },
   forest: { n: 'Forest', img: null, tint: ['#17241a', '#35513a', '#8a9a55'], sound: 'forest' },
   night: { n: 'Night', img: null, tint: ['#07080d', '#141a2b', '#3a3f63'], sound: 'night' },
@@ -39,14 +39,14 @@ function defaults() {
   return {
     scene: 'river',
     mods: [
-      { id: 'k', t: 'kemari', x: .1, y: .5, p: { vol: .8, tone: .6, echo: .35, auto: 0, patch: 'koto' } },
-      { id: 'r', t: 'recorder', x: .2, y: .1, p: { mic: .8, line: .8, mon: .8 } },
+      { id: 'k', t: 'kemari', x: .17, y: .49, p: { vol: .8, tone: .6, echo: .35, auto: 0, patch: 'koto' } },
+      { id: 'r', t: 'recorder', x: .555, y: .17, p: { mic: .8, line: .8, mon: .8 } },
     ],
     cables: [['k', 'out', 'r', 'line', 0]],
   };
 }
-const F = (() => { const v = load('field2', null); return v && v.mods ? v : defaults(); })();
-const saveF = () => store('field2', { scene: F.scene, mods: F.mods.map(m => ({ id: m.id, t: m.t, x: m.x, y: m.y, p: m.p })), cables: F.cables });
+const F = (() => { const v = load('field3', null); return v && v.mods ? v : defaults(); })();
+const saveF = () => store('field3', { scene: F.scene, mods: F.mods.map(m => ({ id: m.id, t: m.t, x: m.x, y: m.y, p: m.p })), cables: F.cables });
 const A = { built: false, nodes: {}, files: {}, amb: null, recorder: null };
 let ui = {};
 export const field = { keyboard: null };
@@ -150,13 +150,14 @@ async function setScene(id, audioOnly = false) {
 }
 async function showBg(id) {
   const sc = SCENES[id], [a, b, c] = sc.tint;
-  ui.bg.classList.remove('photo');
+  ui.bg.classList.remove('photo'); ui.stageBg.style.backgroundImage = 'none';
   ui.bg.style.backgroundImage = `radial-gradient(120% 90% at 30% 20%, ${c}55, transparent 60%), radial-gradient(90% 80% at 80% 90%, ${b}, transparent 70%), linear-gradient(160deg, ${b}, ${a})`;
   let url = null;
   try { const own = await kvGet('fieldbg:' + id); if (own) url = URL.createObjectURL(own); } catch (e) {}
   if (!url && sc.img) { const ok = await new Promise(r => { const im = new Image(); im.onload = () => r(true); im.onerror = () => r(false); im.src = sc.img; }); if (ok) url = sc.img; }
   if (F.scene !== id) return;
-  if (url) { ui.bg.style.backgroundImage = `url("${url}")`; ui.bg.classList.add('photo'); }
+  // the photo sits exactly inside the 16:9 stage (so devices rest on its glass plate); around it, the same photo blurred
+  if (url) { ui.bg.style.backgroundImage = `url("${url}")`; ui.bg.classList.add('photo'); ui.stageBg.style.backgroundImage = `url("${url}")`; }
 }
 
 // ---------- coiled cables ----------
@@ -325,7 +326,7 @@ function fit() {
   const padL = 96, padR = ui.panelOpen ? 310 : 30, padT = 64, padB = 16;
   const aw = v.width - padL - padR, ah = v.height - padT - padB; let w = aw, hh = aw * 9 / 16; if (hh > ah) { hh = ah; w = ah * 16 / 9; }
   Object.assign(ui.stage.style, { width: w + 'px', height: hh + 'px', left: padL + (aw - w) / 2 + 'px', top: padT + (ah - hh) / 2 + 'px' });
-  ui.fs = w / 1400; ui.stage.style.setProperty('--fs', ui.fs);
+  ui.fs = w / 1550; ui.stage.style.setProperty('--fs', ui.fs);
   requestAnimationFrame(drawCables);
 }
 
@@ -349,12 +350,13 @@ export function initField(view) {
   ui.view = view; view.classList.add('fieldView', 'panelOpen'); ui.panelOpen = true;
   ui.bg = h('div', { class: 'fdBg' });
   ui.svg = document.createElementNS(NS, 'svg'); ui.svg.classList.add('fdCables');
-  ui.stage = h('div', { class: 'fdStage' });
+  ui.stageBg = h('div', { class: 'fdStageBg' }, h('div', { class: 'fdWater' }));
+  ui.stage = h('div', { class: 'fdStage' }, ui.stageBg);
   F.mods.forEach(m => ui.stage.append(modEl(m)));
   ui.stage.append(ui.svg);
   ui.stage.addEventListener('pointerdown', e => { if (e.target.classList.contains('jack')) cableDrag(e); }, true);
   const [p, tg] = panel();
-  view.append(ui.bg, h('div', { class: 'fdWater' }), h('div', { class: 'fdVignette' }), ui.stage, p, tg);
+  view.append(ui.bg, h('div', { class: 'fdVignette' }), ui.stage, p, tg);
   showBg(F.scene);
   new ResizeObserver(fit).observe(view);
   on('tab', t => {
