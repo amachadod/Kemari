@@ -383,3 +383,13 @@ a{color:inherit}
 
 .fdStageBg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .fdStage.moving .fdWater{display:none}
+
+/* dots background (reacts to the music) */
+#bgDots{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:none}
+body.dotsBg #bgDots{display:block}
+body.dotsBg::before{opacity:0}
+#stage{z-index:1}
+.rk[aria-pressed=true]{background:var(--key);box-shadow:0 0 0 1px var(--keyS),0 2px 0 var(--keyS)}
+.rk[aria-pressed=true] svg circle{fill:var(--red)}
+body.dotsBg .fdBg,body.dotsBg .fdVignette,body.dotsBg .fdStageBg{display:none}
+body.dotsBg .fdStage{border-radius:calc(22px*var(--fs,1));box-shadow:inset 0 0 0 1px rgba(127,127,127,.25)}

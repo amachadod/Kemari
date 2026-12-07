@@ -11,7 +11,7 @@ export const LOOKS = {
 const defaults = {
   look: 'glyph', tab: 'temari', mood: 'dawn', bpm: 72, master: 0.8,
   fx: { chorus: 0.25, delay: 0.22, reverb: 0.35, tape: 0.0, dark: 1 },
-  patch: 'glass', fsKey: '', fsLic: 'cc0', favs: [], seenIntro: false,
+  patch: 'glass', fsKey: '', fsLic: 'cc0', favs: [], seenIntro: false, bgDots: false,
 };
 
 let saved = {};

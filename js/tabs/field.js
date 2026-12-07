@@ -9,6 +9,7 @@ import { deg2midi, scaleKeys, moodNames } from '../audio/scales.js';
 import { Poly, note } from '../audio/synth.js';
 import { getPatch, allPatches } from '../patches.js';
 import { listSounds, getBuffer, addSound, kvGet, kvSet } from '../store.js';
+import { setBgDots } from '../core/bgdots.js';
 
 // ---------- scenes (environment backgrounds + their sound) ----------
 // img: put a 16:9 picture in assets/field/ and set its path here (e.g. 'assets/field/river.jpg'); until then a gradient is used,
@@ -340,10 +341,12 @@ function fit() {
 function panel() {
   ui.sceneKeys = h('div', { class: 'keys sceneKeys' }, Object.entries(SCENES).map(([k, s]) => { const b = key(s.n, { on: F.scene === k, onClick: () => { ensureField(); setScene(k); pick(s.n); } }); b.dataset.s = k; return b; }));
   const own = key('Use my picture', { cls: 'sm nol', title: 'Pick a 16:9 image for this place, for example the one you make with Nano Banana', onClick: async () => { const f = await pickFile('image/*'); if (!f) return; await kvSet('fieldbg:' + F.scene, f); showBg(F.scene); say('Background saved on this computer for ' + SCENES[F.scene].n + '.'); } });
+  const dots = key('Dots', { cls: 'sm', on: !!S.bgDots, title: 'Swap the place picture for dots that dance with your music', onClick: (e, b) => setBgDots(!S.bgDots) });
+  on('bgdots', v => dots.setOn(v));
   const clr = key('Default', { cls: 'sm nol', title: 'Back to the built-in background', onClick: async () => { await kvSet('fieldbg:' + F.scene, null); showBg(F.scene); } });
   const adds = h('div', { class: 'addList' }, Object.entries(TYPES).map(([t, T]) => h('button', { class: 'addItem', onclick: () => addMod(t) }, h('b', {}, '+ ' + T.n), h('span', {}, T.desc || T.sub))));
   const toggle = h('button', { class: 'panelTab glass', 'aria-label': 'Show or hide the devices drawer' }, 'Devices');
-  const p = h('aside', { class: 'fdPanel glass' }, h('p', { class: 'sec' }, 'Place'), ui.sceneKeys, h('div', { class: 'row mt' }, own, clr),
+  const p = h('aside', { class: 'fdPanel glass' }, h('p', { class: 'sec' }, 'Place'), ui.sceneKeys, h('div', { class: 'row mt' }, own, clr, dots),
     h('p', { class: 'sec mt' }, 'Add a device'), adds,
     h('div', { class: 'row mt' },
       key('Start', { cls: 'dk sm nol', title: 'Wake up the place (sound on)', onClick: () => { ensureField(); setScene(F.scene); say('The place is alive. Play Kemari, press Rec on the recorder.', 3500); } }),

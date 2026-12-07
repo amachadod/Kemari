@@ -17,6 +17,7 @@ import { initLibrary } from './tabs/library.js';
 import { initVideo } from './tabs/video.js';
 import { initField, field } from './tabs/field.js';
 import './actions.js';
+import { initBgDots, setBgDots } from './core/bgdots.js';
 
 const ICONS = {
   temari: ['..###..', '.#...#.', '#..#..#', '#.###.#', '#..#..#', '.#...#.', '..###..'],
@@ -142,6 +143,10 @@ function boot() {
   document.body.dataset.look = S.look;
   initTemari(goTab);
   buildRail(); buildLooks(); setLook(S.look);
+  initBgDots();
+  const db = document.getElementById('dotsBtn'), syncDots = () => db.setAttribute('aria-pressed', S.bgDots ? 'true' : 'false');
+  db.addEventListener('click', () => { setBgDots(!S.bgDots); capPick(S.bgDots ? 'DOTS ON' : 'DOTS OFF'); if (S.bgDots) say('Dots background: the whole desk dances with the music you make in any section.', 3500); });
+  on('bgdots', syncDots); syncDots();
   const view = id => document.querySelector(`.view[data-view="${id}"]`);
   initStudio(view('studio'));
   initTracks(view('tracks'));
