@@ -22,6 +22,7 @@ Es un resumen de las notas de trabajo y del historial de git. Los repos son púb
 ### Temari
 - App principal en `index.html` (un solo archivo): playgrounds (Garden, Orbit, Drift, Ink, River, Tiles, Chimes), moods, sonidos, capas, FX, Sample (micro, cámara, archivo, foto, galería), Keys, Studio de 4 pistas, Compose, looks Glyph/Void/Aluminium, MIDI.
 - `v2/`: versión alternativa con pulido de interfaz y código separado. Alberto aún no ha elegido. No cambiar la original por la v2 sin que lo pida.
+- Último añadido en `v2/` (07/12 13:08): modo Wind, una melodía de naturaleza sin fin que se puede dirigir.
 
 ### Kemari
 - v1 montada: Temari, Temari Keys, Studio (teclado, música de fondo, SFX Lab), Tracks (secuenciador, 6 cintas, mezclador, exportación), Sound, Library (Freesound, foto/vídeo a sonido), Video synth, Field, Zen. Looks Glyph/Void/Aluminium/Black Alu.
