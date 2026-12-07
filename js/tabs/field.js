@@ -14,7 +14,7 @@ import { listSounds, getBuffer, addSound, kvGet, kvSet } from '../store.js';
 // img: put a 16:9 picture in assets/field/ and set its path here (e.g. 'assets/field/river.jpg'); until then a gradient is used,
 // and anyone can pick their own picture with "Use my picture" (kept on their computer).
 export const SCENES = {
-  river: { n: 'River', img: 'assets/field/river.jpg', plate: [.155, .17, .845, .82], tint: ['#24312b', '#5b6b52', '#a8773a'], sound: 'river' },
+  river: { n: 'River', img: 'assets/field/river.jpg', video: 'assets/field/river.mp4', plate: [.155, .17, .845, .82], tint: ['#24312b', '#5b6b52', '#a8773a'], sound: 'river' },
   rain: { n: 'Rain', img: null, tint: ['#1c2229', '#3b4a57', '#6f7f8c'], sound: 'rain' },
   forest: { n: 'Forest', img: null, tint: ['#17241a', '#35513a', '#8a9a55'], sound: 'forest' },
   night: { n: 'Night', img: null, tint: ['#07080d', '#141a2b', '#3a3f63'], sound: 'night' },
@@ -158,6 +158,13 @@ async function showBg(id) {
   if (F.scene !== id) return;
   // the photo sits exactly inside the 16:9 stage (so devices rest on its glass plate); around it, the same photo blurred
   if (url) { ui.bg.style.backgroundImage = `url("${url}")`; ui.bg.classList.add('photo'); ui.stageBg.style.backgroundImage = `url("${url}")`; }
+  // a moving scene: the looping video plays on the stage (the still frame stays as poster and blurred surround)
+  const own = url && url.startsWith('blob:');
+  ui.stageBg.querySelector('video')?.remove(); ui.stage.classList.remove('moving');
+  if (sc.video && !own) {
+    const v = h('video', { src: sc.video, poster: sc.img || '', muted: true, loop: true, autoplay: true, playsinline: true, preload: 'auto', 'aria-hidden': 'true' });
+    v.muted = true; ui.stageBg.prepend(v); ui.stage.classList.add('moving'); v.play().catch(() => {});
+  }
 }
 
 // ---------- coiled cables ----------
